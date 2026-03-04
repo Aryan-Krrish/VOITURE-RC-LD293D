@@ -1,0 +1,115 @@
+# 🚗 **VoitureRC_MotorDriver**
+**Voiture radiocommandée Bluetooth HC-05 + MotorDriver**
+
+[![Arduino RC Car](https://via.placeholder.com/800x400/FF5722/ffffff?text=Voiture+RC+MotorDriver)](https://github.com/)
+
+## 🎯 **À quoi ça sert**
+**VoitureRC_MotorDriver** contrôle une voiture RC via **Bluetooth** avec bibliothèque **MotorDriver**.  
+**Commandes simples** : Avance, Recule, Gauche, Droite, Stop.  
+**Vitesse réglable** (0-255) + monitoring Serial.
+
+**Utilisations** :  
+- 🎮 **Robot suiveur ligne** (base)  
+- 📱 **Voiture télécommandée** (app Android)  
+- 🏆 **Compétition Sumo**  
+- 🎓 **Projet lycée bac SI**
+
+---
+
+## 🛠️ **Matériel requis**
+Arduino UNO/Nano
+
+MotorDriver (shield ou module)
+
+2 moteurs DC (gauche/droite)
+
+Module Bluetooth HC-05 (pins 10,11)
+
+Batterie 7-12V (moteurs)
+
+Châssis voiture 2WD
+
+Résistances divider (HC-05 5V→3.3V)
+
+
+---
+
+## 📚 **Bibliothèques Arduino**
+MotorDriver.h (fichier joint - bibliothèque dédiée)
+
+SoftwareSerial (natif)
+
+
+**Inclus** : `MotorDriver.h` configure MOTOR1/MOTOR2
+
+---
+
+## 🚀 **Installation**
+1. **Branche** MotorDriver + moteurs + HC-05  
+2. **Voltage divider** : HC-05 TX → 1kΩ+2kΩ → pin 10  
+3. **Upload** code Arduino  
+4. **App Bluetooth** : `F`(avant), `B`(arrière), `L`(gauche), `R`(droite), `S`(stop)
+
+---
+
+## 📱 **Commandes Bluetooth HC-05**
+F → 🚗 AVANT
+B → 🚙 RECULE
+L → ⬅️ GAUCHE
+R → ➡️ DROITE
+S → 🛑 STOP
+
+
+**Serial Monitor** (9600 bauds) : debug commandes reçues
+
+---
+
+## 🧠 **Logique automatique**
+Commande → switch case → Motor.drive(MOTOR1/2, FORWARD/BACKWARD)
+Motor.setSpeed(100); // Vitesse globale 0-255
+Default → Motor.stop() sécurité
+
+
+**MotorDriver lib** gère :
+- MOTOR1 (gauche), MOTOR2 (droite)
+- Directions FORWARD/BACKWARD
+
+---
+
+## 📊 **Sortie Serial**
+F
+R
+S
+B
+
+*(commande Bluetooth reçue)*
+
+---
+
+## ⚙️ **Personnalisation**
+```cpp
+Motor.setSpeed(150);     // Vitesse globale (0-255)
+BT.begin(38400);         // Baudrate HC-05
+SoftwareSerial BT(8,9);  // Changer pins RX/TX
+MotorDriver.h : pins moteurs + logique direction
+
+⚠️ Limitations
+Vitesse fixe par session (pas par commande)
+
+Pas capteurs (suiveur ligne, distance)
+
+HC-05 RX 3.3V → voltage divider obligatoire
+
+Batterie externe recommandée (courant moteurs)
+
+✨ Améliorations possibles
+L293D/DRV8833 → Remplacer MotorDriver
+
+Ultrason HC-SR04 → Anti-collision
+
+App joystick Android personnalisée
+
+ESP32 → WiFi + caméra
+
+MP3 → Sons klaxon
+
